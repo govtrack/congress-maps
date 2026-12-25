@@ -31,7 +31,7 @@ census_boundaries = census_boundaries
     // Some states have district 'ZZ' which represents the area of
     // a state, usually over water, that is not included in any
     // congressional district --- filter these out.
-    if (d.properties['CD119FP'] == 'ZZ')
+    if (d.properties['CD120FP'] == 'ZZ')
       return false;
     return true;
   })
@@ -44,7 +44,7 @@ census_boundaries = census_boundaries
     // districts, "01", "02", .... The Census data's CD___FP field
     // holds it in this format, except for the island territories
     // which have "98", but are just at-large and should be "00".
-    let district_number = item.properties.CD119FP;
+    let district_number = item.properties.CD120FP;
     if (district_number == "98") district_number = "00";
     if (district_number == "AL") district_number = "00"; // American Redistricting Project
 
